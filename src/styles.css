@@ -1,0 +1,198 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Ivory / black / gold luxury palette */
+  --background: oklch(0.985 0.005 80); /* #FAF8F5 ivory */
+  --foreground: oklch(0.18 0.005 270); /* near-black */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.005 270);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.005 270);
+  --primary: oklch(0.18 0.005 270); /* #0A0A0A deep black */
+  --primary-foreground: oklch(0.985 0.005 80);
+  --secondary: oklch(0.95 0.005 80);
+  --secondary-foreground: oklch(0.18 0.005 270);
+  --muted: oklch(0.95 0.005 80);
+  --muted-foreground: oklch(0.45 0.01 270);
+  --accent: oklch(0.95 0.005 80);
+  --accent-foreground: oklch(0.18 0.005 270);
+  --gold: oklch(0.74 0.1 82); /* #C9A961 */
+  --gold-foreground: oklch(0.18 0.005 270);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.01 80);
+  --input: oklch(0.9 0.01 80);
+  --ring: oklch(0.74 0.1 82);
+  --chart-1: oklch(0.74 0.1 82);
+  --chart-2: oklch(0.55 0.04 270);
+  --chart-3: oklch(0.4 0.04 270);
+  --chart-4: oklch(0.65 0.08 50);
+  --chart-5: oklch(0.3 0.02 270);
+  --sidebar: oklch(0.985 0.005 80);
+  --sidebar-foreground: oklch(0.18 0.005 270);
+  --sidebar-primary: oklch(0.18 0.005 270);
+  --sidebar-primary-foreground: oklch(0.985 0.005 80);
+  --sidebar-accent: oklch(0.95 0.005 80);
+  --sidebar-accent-foreground: oklch(0.18 0.005 270);
+  --sidebar-border: oklch(0.9 0.01 80);
+  --sidebar-ring: oklch(0.74 0.1 82);
+}
+
+.dark {
+  --background: oklch(0.14 0.005 270);
+  --foreground: oklch(0.97 0.005 80);
+  --card: oklch(0.18 0.005 270);
+  --card-foreground: oklch(0.97 0.005 80);
+  --popover: oklch(0.18 0.005 270);
+  --popover-foreground: oklch(0.97 0.005 80);
+  --primary: oklch(0.97 0.005 80);
+  --primary-foreground: oklch(0.14 0.005 270);
+  --secondary: oklch(0.24 0.005 270);
+  --secondary-foreground: oklch(0.97 0.005 80);
+  --muted: oklch(0.24 0.005 270);
+  --muted-foreground: oklch(0.7 0.01 80);
+  --accent: oklch(0.24 0.005 270);
+  --accent-foreground: oklch(0.97 0.005 80);
+  --gold: oklch(0.78 0.11 82);
+  --gold-foreground: oklch(0.14 0.005 270);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.78 0.11 82);
+  --sidebar: oklch(0.18 0.005 270);
+  --sidebar-foreground: oklch(0.97 0.005 80);
+  --sidebar-primary: oklch(0.78 0.11 82);
+  --sidebar-primary-foreground: oklch(0.14 0.005 270);
+  --sidebar-accent: oklch(0.24 0.005 270);
+  --sidebar-accent-foreground: oklch(0.97 0.005 80);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.78 0.11 82);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--background) 70%, transparent);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border: 1px solid color-mix(in oklab, var(--gold) 18%, transparent);
+}
+
+@utility gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--gold) 80%, transparent),
+    transparent
+  );
+  height: 1px;
+}
+
+@utility text-gold {
+  color: var(--color-gold);
+}
+
+@utility bg-gold {
+  background-color: var(--color-gold);
+  color: var(--color-gold-foreground);
+}
+
+@utility border-gold {
+  border-color: var(--color-gold);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.7s ease-out 0.1s both;
+}
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.7s ease-out 0.2s both;
+}
+.animate-fade-up-delay-3 {
+  animation: fadeUp 0.7s ease-out 0.3s both;
+}
